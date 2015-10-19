@@ -43,9 +43,9 @@ end
 Now that we have our schema created we need to build the associations between each Model.
 
 ####Models:
-Landmarks belongs\_to figure who built it
-figures has\_many titles
-titles has\_many figures
+* Landmarks belongs\_to figure who built it
+* figures has\_many titles
+* titles has\_many figures
 
 ```ruby
 class Figure <ActiveRecord::Base
