@@ -11,7 +11,7 @@ nyc-sinatra
 To speed up your lab setup so you can get to the good stuff.
 
 ####Migrations:
-```
+```ruby
 class CreateFigureTable < ActiveRecord::Migration
   def change
     create_table :figures do |t|
@@ -20,7 +20,7 @@ class CreateFigureTable < ActiveRecord::Migration
   end
 end
 ```
-```
+```ruby
 class CreateTitles < ActiveRecord::Migration
   def change
     create_table :titles do |t|
@@ -29,7 +29,7 @@ class CreateTitles < ActiveRecord::Migration
   end
 end
 ```
-```
+```ruby
 class CreateRoles < ActiveRecord::Migration
   def change
     create_table :roles do |t|
@@ -47,24 +47,24 @@ Landmarks belongs\_to figure who built it
 figures has\_many titles
 titles has\_many figures
 
-```
+```ruby
 class Figure <ActiveRecord::Base
 has_many :titles, through: :roles
 has_many :landmarks
 end
 ```
-```
+```ruby
 class Title <ActiveRecord::Base
 has_many :figures, through: :roles
 end
 ```
-```
+```ruby
 class Roles <ActiveRecord::Base
 has_many :titles
 has_many :figures
 end
 ```
-```
+```ruby
 class Landmark <ActiveRecord::Base
 end
 ```
